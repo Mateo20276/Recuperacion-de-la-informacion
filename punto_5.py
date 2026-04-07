@@ -3,6 +3,7 @@ import re
 import time
 from nltk.stem import PorterStemmer, LancasterStemmer
 
+#--------------------------------------------------------------------
 
 def leer_trec(path):
     with open(path, "r", encoding="utf-8", errors="ignore") as f:
@@ -17,6 +18,7 @@ def leer_trec(path):
 def tokenizar(texto):
     return re.findall(r"[a-zA-Z]+", texto.lower())
 
+#--------------------------------------------------------------------
 
 def main():
     if len(sys.argv) != 2:
@@ -32,12 +34,12 @@ def main():
     porter = PorterStemmer()
     lancaster = LancasterStemmer()
 
-    # ---- PORTER ----
+    # PORTER
     t0 = time.time()
     porter_stems = [porter.stem(t) for t in tokens]
     t1 = time.time()
 
-    # ---- LANCASTER ----
+    # LANCASTER
     t2 = time.time()
     lancaster_stems = [lancaster.stem(t) for t in tokens]
     t3 = time.time()
@@ -45,7 +47,6 @@ def main():
     porter_unicos = set(porter_stems)
     lancaster_unicos = set(lancaster_stems)
 
-    # ---- RESULTADOS ----
     print("Tokens únicos originales:", len(tokens_unicos))
     print("Tokens únicos Porter:", len(porter_unicos))
     print("Tokens únicos Lancaster:", len(lancaster_unicos))

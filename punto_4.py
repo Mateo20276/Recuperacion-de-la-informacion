@@ -8,6 +8,7 @@ from nltk.stem import SnowballStemmer
 MIN_LEN = 2
 MAX_LEN = 50
 
+#--------------------------------------------------------------------
 
 def tokenize(text):
     return re.findall(r"[a-z]+", text.lower())
@@ -128,6 +129,7 @@ def build_terms(directory, stopwords=None, stemmer=None):
 
     return info, stats, stem_to_originals
 
+#--------------------------------------------------------------------
 
 def write_terms_file(info):
     with open("terminos.txt", "w", encoding="utf-8") as f:
@@ -189,6 +191,7 @@ def write_stemming_examples_file(stem_to_originals):
             if len(originals) > 1:
                 f.write(stem + " -> " + ", ".join(originals) + "\n")
 
+#--------------------------------------------------------------------
 
 def main():
     parser = argparse.ArgumentParser(
@@ -205,7 +208,7 @@ def main():
         help="Archivo con palabras vacias",
         default=None
     )
-    
+
     args = parser.parse_args()
 
     stemmer = SnowballStemmer("spanish")

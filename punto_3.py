@@ -9,6 +9,7 @@ TERMINOS_PATH = "terminos.txt"
 ESTADISTICAS_PATH = "estadisticas.txt"
 FRECUENCIAS_PATH = "frecuencias.txt"
 
+#--------------------------------------------------------------------
 
 def tokenize(text):
     tokens = []

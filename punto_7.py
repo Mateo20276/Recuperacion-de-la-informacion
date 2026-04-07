@@ -4,6 +4,8 @@ import numpy as np
 from collections import Counter
 import matplotlib.pyplot as plt
 
+#--------------------------------------------------------------------
+
 def cargar_texto(path):
     with open(path, "r", encoding="utf-8", errors="ignore") as f:
         return f.read().lower()
@@ -11,6 +13,7 @@ def cargar_texto(path):
 def tokenizar(texto):
     return re.findall(r"[a-záéíóúñ]+", texto)
 
+#--------------------------------------------------------------------
 
 def main():
     if len(sys.argv) != 2:

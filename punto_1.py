@@ -3,6 +3,8 @@ import re
 import json
 import argparse
 
+#--------------------------------------------------------------------
+#--------------------------------------------------------------------
 
 def build_collection(directory):
     info = {}
@@ -73,6 +75,7 @@ def build_collection(directory):
         }
     }
 
+#--------------------------------------------------------------------
 
 def main():
     parser = argparse.ArgumentParser(

@@ -5,6 +5,7 @@ import argparse
 MIN_LEN = 2
 MAX_LEN = 23
 
+#--------------------------------------------------------------------
 
 def load_stopwords(filepath):
     stopwords = set()
@@ -115,7 +116,6 @@ def build_terms(directory, stopwords=None):
     return info, stats
 
 #--------------------------------------------------------------------
-#--------------------------------------------------------------------
 
 def write_terms_file(info):
     with open("terminos.txt", "w", encoding="utf-8") as f:
@@ -164,6 +164,7 @@ def write_frequencies_file(info):
         for term, cf in least_frequent:
             f.write(term + " " + str(cf) + "\n")
 
+#--------------------------------------------------------------------
 
 def main():
     parser = argparse.ArgumentParser(

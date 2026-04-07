@@ -7,6 +7,7 @@ try:
 except:
     usa_langdetect = False
 
+#--------------------------------------------------------------------
 
 def leer_archivo(ruta):
     with open(ruta, "r", encoding="latin-1", errors="ignore") as f:
@@ -73,10 +74,8 @@ def predecir(texto, modelos, metodo):
 
     return mejor_idioma
 
+#--------------------------------------------------------------------
 
-# -----------------------------
-# entrenamiento
-# -----------------------------
 english = leer_archivo("English")
 french = leer_archivo("French")
 italian = leer_archivo("Italian")
@@ -93,21 +92,17 @@ modelos_pares = {
     "Italian": modelo_pares(italian),
 }
 
-# -----------------------------
-# test
-# -----------------------------
 with open("test", "r", encoding="latin-1", errors="ignore") as f:
     textos_test = [line.strip() for line in f if line.strip()]
 
 with open("solution", "r", encoding="latin-1", errors="ignore") as f:
     soluciones = [line.strip().split()[1] for line in f if line.strip()]
 
-# -----------------------------
-# evaluación
-# -----------------------------
 aciertos_freq = 0
 aciertos_pares = 0
 aciertos_langdetect = 0
+
+#--------------------------------------------------------------------
 
 for i in range(len(textos_test)):
     texto = textos_test[i]
